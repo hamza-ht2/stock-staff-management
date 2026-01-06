@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestionstock.controllers.ProductController"
+            stylesheets="@../css/app.css" styleClass="main-container">
+
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 15 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 5);">
+            <VBox>
+                <Label text="Inventory Management" styleClass="header-title"/>
+                <Label text="Add, edit, or remove products" styleClass="header-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="10" alignment="CENTER">
+                <TextField fx:id="searchField" promptText="Search products..." onKeyReleased="#onSearch"
+                           style="-fx-background-radius: 20; -fx-padding: 8 15; -fx-pref-width: 200;"/>
+                <Button text="+ New" onAction="#onNew" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                <Button text="Edit" onAction="#onEdit" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                <Button text="Delete" onAction="#onDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                <Button text="Back" onAction="#onBack" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 25;">
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS" styleClass="table-container">
+                <columns>
+                    <TableColumn text="ID" prefWidth="50"><cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory></TableColumn>
+                    <TableColumn text="Name" prefWidth="200"><cellValueFactory><PropertyValueFactory property="name" /></cellValueFactory></TableColumn>
+                    <TableColumn text="Category" prefWidth="120"><cellValueFactory><PropertyValueFactory property="categoryName" /></cellValueFactory></TableColumn>
+                    <TableColumn text="Price" prefWidth="100"><cellValueFactory><PropertyValueFactory property="price" /></cellValueFactory></TableColumn>
+                    <TableColumn text="Stock" prefWidth="80"><cellValueFactory><PropertyValueFactory property="stock" /></cellValueFactory></TableColumn>
+                    <TableColumn text="Discount %" prefWidth="100"><cellValueFactory><PropertyValueFactory property="discount" /></cellValueFactory></TableColumn>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

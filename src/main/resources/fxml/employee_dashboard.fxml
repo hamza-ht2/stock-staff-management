@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestionstock.controllers.EmployeeDashboardController"
+            stylesheets="@../css/app.css" styleClass="main-container">
+    <left>
+        <VBox spacing="8" prefWidth="230" styleClass="sidebar">
+            <padding><Insets top="30" right="15" bottom="30" left="15"/></padding>
+            <Label text="STOCKPRO" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20px;"/>
+            <Separator opacity="0.1"/>
+            <Button text="🏠 Dashboard" maxWidth="Infinity" styleClass="nav-btn-active"/>
+            <Button text="📦 Products" onAction="#openProducts" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button text="🚪 Logout" onAction="#logout" maxWidth="Infinity" styleClass="logout-btn"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="30">
+            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+            <VBox spacing="5">
+                <Label fx:id="welcomeLabel" text="Welcome" styleClass="header-title"/>
+                <Label text="Here are your latest updates and notifications" styleClass="header-subtitle"/>
+            </VBox>
+
+            <VBox spacing="15" styleClass="table-container" VBox.vgrow="ALWAYS">
+                <Label text="Messages from Admin" styleClass="section-title"/>
+                <TableView fx:id="notificationTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="msgColumn" text="Message" prefWidth="500"/>
+                        <TableColumn fx:id="dateColumn" text="Received At" prefWidth="200"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

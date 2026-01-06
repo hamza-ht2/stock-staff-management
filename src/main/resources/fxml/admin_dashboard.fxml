@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestionstock.controllers.AdminDashboardController"
+            stylesheets="@../css/app.css" styleClass="main-container">
+
+    <left>
+        <VBox spacing="8" prefWidth="230" styleClass="sidebar">
+            <padding><Insets top="30" right="15" bottom="30" left="15"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 20 5;">
+                <Label text="STOCK" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20px;"/>
+                <Label text="PRO" style="-fx-text-fill: #3498db; -fx-font-weight: bold; -fx-font-size: 20px;"/>
+            </HBox>
+
+            <Separator opacity="0.1" style="-fx-padding: 0 0 10 0;"/>
+
+            <Button text="🏠  Dashboard" onAction="#initialize" maxWidth="Infinity" styleClass="nav-btn-active"/>
+            <Button text="📦  Products" onAction="#openProducts" maxWidth="Infinity" styleClass="nav-btn"/>
+            <Button text="👥  Employees" onAction="#openEmployees" maxWidth="Infinity" styleClass="nav-btn"/>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button text="🚪  Logout" onAction="#logout" maxWidth="Infinity" styleClass="logout-btn"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scrollpane">
+            <VBox spacing="30">
+                <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                <VBox spacing="5">
+                    <Label text="System Overview" styleClass="header-title"/>
+                    <Label text="Real-time status of your inventory and staff" styleClass="header-subtitle"/>
+                </VBox>
+
+                <HBox spacing="25">
+                    <VBox styleClass="card, card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Total Products" styleClass="card-title"/>
+                        <Label fx:id="totalProductsLabel" text="0" styleClass="card-value"/>
+                    </VBox>
+                    <VBox styleClass="card, card-green" HBox.hgrow="ALWAYS">
+                        <Label text="Active Employees" styleClass="card-title"/>
+                        <Label fx:id="totalEmployeesLabel" text="0" styleClass="card-value"/>
+                    </VBox>
+                    <VBox styleClass="card, card-red" HBox.hgrow="ALWAYS">
+                        <Label text="Low Stock Alerts" styleClass="card-title"/>
+                        <Label fx:id="lowStockLabel" text="0" styleClass="card-value"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="15" styleClass="table-container">
+                    <Label text="Send Message to Employee" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="employeeComboBox" prefWidth="200" promptText="Select Employee" />
+                        <TextField fx:id="notificationMessageField" HBox.hgrow="ALWAYS" promptText="Type message here..." />
+                        <Button text="Send" onAction="#handleSendNotification" style="-fx-min-width: 80;"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="15" styleClass="table-container" VBox.vgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Recent Activity Logs" styleClass="section-title"/>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button text="View All" styleClass="text-link-btn"/>
+                    </HBox>
+
+                    <TableView fx:id="logTable" prefHeight="450">
+                        <columns>
+                            <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="userIdColumn" text="User" prefWidth="80"/>
+                            <TableColumn fx:id="actionColumn" text="Action" prefWidth="120"/>
+                            <TableColumn fx:id="targetTypeColumn" text="Target" prefWidth="120"/>
+                            <TableColumn fx:id="detailsColumn" text="Details" prefWidth="350"/>
+                            <TableColumn fx:id="createdAtColumn" text="Timestamp" prefWidth="180"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
